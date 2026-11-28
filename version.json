@@ -1,5 +1,5 @@
 {
-  "version": "3.0.36",
+  "version": "3.0.37",
   "fecha": "2026-11-28",
   "minima": "1.70.0",
   "notas": [
@@ -383,6 +383,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.36.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.37.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
