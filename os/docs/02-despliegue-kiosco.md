@@ -170,8 +170,11 @@ Limites:
   inalambrica en esta red?» en cada encendido. El servicio de accesibilidad
   `WifiDebugAcceptService` del kiosco lo acepta solo; lo enciende el propio
   kiosco con el permiso de arriba. Solo toca ese aviso: el de depuracion USB de
-  un PC nuevo **no** lo acepta. Probado: aviso abierto y aceptado en 0,6 s, sin
-  nadie en la pantalla.
+  un PC nuevo **no** lo acepta. Desde la 1.3.1 exige dos señales: que el
+  sistema informe la ventana `WifiDebuggingActivity` (si informa otra, no toca
+  nada) y que el mensaje traiga la direccion BSSID; solo si el servicio arranca
+  con el aviso ya abierto, sin ventana informada, basta la segunda. Probado:
+  aviso abierto y aceptado en menos de un segundo, sin nadie en la pantalla.
 - **Una red nueva a mitad de jornada espera al siguiente arranque.** Con el
   kiosco anclado el aviso no puede salir; al reiniciar, el servicio lo acepta.
   Tambien vale aceptarla en *Entrar en mantenimiento*.
