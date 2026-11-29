@@ -1,6 +1,7 @@
 package com.diagnostruct.os.policy
 
 import android.Manifest
+import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
@@ -69,9 +70,39 @@ object RemoteAdb {
      * Deja el kiosco vigilando el Wi-Fi mientras viva el proceso, y un repaso
      * cada 15 minutos por si el proceso se reinicio entre medias.
      */
+    /**
+     * Enciende WifiDebugAcceptService, que acepta el aviso de red que Android 12
+     * repite en cada arranque. Queda guardado en los ajustes, asi que en los
+     * arranques siguientes el sistema lo levanta antes de que salga el aviso.
+     */
+    private fun activarAceptador(context: Context) {
+        val cr = context.contentResolver
+        val propio = ComponentName(context, WifiDebugAcceptService::class.java)
+        val actuales = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            .orEmpty().split(':').filter { it.isNotBlank() }
+        val yaEsta = actuales.any { ComponentName.unflattenFromString(it) == propio }
+        runCatching {
+            if (!yaEsta) {
+                Settings.Secure.putString(
+                    cr,
+                    Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                    (actuales + propio.flattenToString()).joinToString(":"),
+                )
+                Log.i(TAG, "Aceptador del aviso de red encendido")
+            }
+            if (Settings.Secure.getInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 0) != 1) {
+                Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
+            }
+        }.onFailure { Log.e(TAG, "No se pudo encender el aceptador del aviso de red", it) }
+    }
+
     fun vigilar(context: Context) {
         val app = context.applicationContext
-        if (!tienePermiso(app)) return
+        if (!tienePermiso(app)) {
+            Log.w(TAG, "Sin WRITE_SECURE_SETTINGS: el adb inalambrico no se reactiva solo")
+            return
+        }
+        activarAceptador(app)
         asegurar(app)
 
         if (!callbackRegistrado) {

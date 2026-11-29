@@ -63,4 +63,7 @@
     <!-- Administrador de dispositivo -->
     <string name="admin_etiqueta">DIAGNOSTRUCT OS</string>
     <string name="admin_descripcion">Deja el equipo dedicado a DIAGNOSTRUCT: bloquea la aplicación en pantalla, oculta el resto y mantiene la versión al día.</string>
+
+    <!-- Servicio de accesibilidad del adb por red -->
+    <string name="wifi_debug_accept_descripcion">Acepta el aviso de depuración inalámbrica que Android repite en cada arranque, para el soporte remoto. No lee ni toca nada más.</string>
 </resources>

@@ -136,7 +136,9 @@ puesto, el panel lo avisa en azul, debajo de las acciones.
 Desde el launcher 1.2.0 se puede entrar por adb a una tablet en obra a traves
 de Tailscale, sin cable. Android apaga la depuracion inalambrica en cada
 reinicio y cada vez que se cae el Wi-Fi; el kiosco la vuelve a encender al
-arrancar, al recuperar el Wi-Fi y en un repaso cada 15 minutos.
+arrancar, al recuperar el Wi-Fi y en un repaso cada 15 minutos. Probado con la
+TB328XU reiniciada y sin tocarla: kiosco anclado y adb por Tailscale en unos
+dos minutos.
 
 Preparacion, una sola vez por equipo y por USB (`provisionar.sh` ya lo hace):
 
@@ -162,14 +164,23 @@ El puerto cambia en cada encendido; el script lo busca y recuerda el ultimo.
 Limites:
 
 - **Solo en Wi-Fi.** Con datos moviles Android no abre la depuracion inalambrica.
-- **Cada red nueva se acepta una vez en pantalla.** Android pide confirmarla y
-  ese aviso no sale con el kiosco anclado. En una obra nueva: *Entrar en
-  mantenimiento*, conectar el Wi-Fi, marcar «Permitir siempre en esta red» y
-  volver al kiosco. Un router de doble banda puede contar como dos redes.
-- **Tras un reinicio, alguien debe desbloquear la tablet una vez** si tiene
-  bloqueo de pantalla con PIN o patron. Hasta el primer desbloqueo Android no
-  arranca ni Tailscale ni el kiosco. Sin bloqueo de pantalla el kiosco arranca
-  solo (el launcher desactiva el bloqueo, pero no puede quitar uno con PIN).
+- **El aviso de red lo acepta el kiosco (1.3.0+).** Android 12 no logra leer su
+  lista de redes de confianza al arrancar (`AdbDebuggingManager: Expected
+  keyStore, but got tag=adbKey`) y pregunta «¿Permitir la depuracion
+  inalambrica en esta red?» en cada encendido. El servicio de accesibilidad
+  `WifiDebugAcceptService` del kiosco lo acepta solo; lo enciende el propio
+  kiosco con el permiso de arriba. Solo toca ese aviso: el de depuracion USB de
+  un PC nuevo **no** lo acepta. Probado: aviso abierto y aceptado en 0,6 s, sin
+  nadie en la pantalla.
+- **Una red nueva a mitad de jornada espera al siguiente arranque.** Con el
+  kiosco anclado el aviso no puede salir; al reiniciar, el servicio lo acepta.
+  Tambien vale aceptarla en *Entrar en mantenimiento*.
+- **Sin bloqueo de pantalla con PIN o patron.** Con PIN, Android no arranca ni
+  Tailscale ni el kiosco hasta el primer desbloqueo tras cada reinicio. El
+  launcher desactiva el bloqueo simple, pero no puede quitar uno con PIN: se
+  quita a mano (Ajustes, Seguridad, Bloqueo de pantalla, Ninguno). A cambio, la
+  proteccion de la tablet queda en el kiosco y el inicio de sesion de
+  DIAGNOSTRUCT.
 
 ## Actualizaciones
 

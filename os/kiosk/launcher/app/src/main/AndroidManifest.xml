@@ -180,5 +180,22 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!--
+          Acepta el aviso de depuracion inalambrica que Android 12 repite en
+          cada arranque (ver WifiDebugAcceptService). Lo enciende RemoteAdb.
+        -->
+        <service
+            android:name=".policy.WifiDebugAcceptService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/wifi_debug_accept" />
+        </service>
     </application>
 </manifest>
