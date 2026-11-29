@@ -11,6 +11,15 @@
     <uses-permission android:name="android.permission.REORDER_TASKS" />
 
     <!--
+      Reencender la depuracion inalambrica tras reiniciar o perder el Wi-Fi
+      (acceso remoto por Tailscale). No se concede al instalar: se da una vez
+      por USB con `pm grant com.diagnostruct.os android.permission.WRITE_SECURE_SETTINGS`.
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!--
       El launcher necesita enumerar las aplicaciones con icono para poder
       ocultarlas. Con targetSdk >= 30 la visibilidad de paquetes esta filtrada,
       y no existe un <queries> capaz de expresar "todo lo que sea lanzable".

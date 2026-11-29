@@ -100,6 +100,14 @@ if ! adb shell dpm set-device-owner "$ADMIN"; then
   exit 1
 fi
 
+info "Habilitando el adb por red sin cable…"
+# El kiosco (1.2.0+) enciende la depuracion inalambrica con este permiso. No lo
+# da `install -g`: es de desarrollo y solo se concede por adb. Android lo guarda
+# en disco unos segundos despues; reiniciar justo ahora lo perderia.
+adb shell pm grant "$PAQUETE_LAUNCHER" android.permission.WRITE_SECURE_SETTINGS || true
+# Sin esto Android olvida la llave del PC tras 7 dias sin conectarse.
+adb shell settings put global adb_allowed_connection_time 0 || true
+
 info "Fijando la pantalla de inicio…"
 adb shell cmd package set-home-activity "$PAQUETE_LAUNCHER/com.diagnostruct.os.ui.KioskLauncherActivity" || true
 

@@ -7,6 +7,7 @@ import android.util.Log
 import com.diagnostruct.os.KioskConfig
 import com.diagnostruct.os.policy.KioskPolicy
 import com.diagnostruct.os.policy.PolicyScheduler
+import com.diagnostruct.os.policy.RemoteAdb
 import com.diagnostruct.os.update.UpdateScheduler
 
 
@@ -46,6 +47,9 @@ class BootReceiver : BroadcastReceiver() {
         runCatching { PolicyScheduler.applyNow(context) }
             .onFailure { Log.e(TAG, "No se pudo encolar la politica en el arranque", it) }
         runCatching { UpdateScheduler.schedule(context) }
+        // Android apaga la depuracion inalambrica al reiniciar; se reenciende
+        // aqui y, si el Wi-Fi aun no esta, al conectarse.
+        runCatching { RemoteAdb.vigilar(context) }
 
         // No se lanza nada desde aqui: el sistema abre por su cuenta la
         // actividad de inicio al terminar el arranque, y ademas Android bloquea

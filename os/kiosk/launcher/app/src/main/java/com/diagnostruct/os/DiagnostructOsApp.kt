@@ -4,6 +4,7 @@ import android.app.Application
 import android.util.Log
 import com.diagnostruct.os.policy.KioskPolicy
 import com.diagnostruct.os.policy.PolicyScheduler
+import com.diagnostruct.os.policy.RemoteAdb
 import com.diagnostruct.os.update.UpdateScheduler
 
 class DiagnostructOsApp : Application() {
@@ -20,6 +21,8 @@ class DiagnostructOsApp : Application() {
             .onFailure { Log.e(TAG, "No se pudo encolar la politica", it) }
         runCatching { UpdateScheduler.schedule(this) }
             .onFailure { Log.e(TAG, "No se pudo programar la actualizacion", it) }
+        runCatching { RemoteAdb.vigilar(this) }
+            .onFailure { Log.e(TAG, "No se pudo vigilar el adb inalambrico", it) }
     }
 
     private companion object {

@@ -131,6 +131,46 @@ publico. En el alta por QR se fija con `--pin`; en el alta por USB hay que
 cambiarlo desde el propio panel antes de entregar el equipo. Mientras siga
 puesto, el panel lo avisa en azul, debajo de las acciones.
 
+## Acceso remoto por adb (sin cable)
+
+Desde el launcher 1.2.0 se puede entrar por adb a una tablet en obra a traves
+de Tailscale, sin cable. Android apaga la depuracion inalambrica en cada
+reinicio y cada vez que se cae el Wi-Fi; el kiosco la vuelve a encender al
+arrancar, al recuperar el Wi-Fi y en un repaso cada 15 minutos.
+
+Preparacion, una sola vez por equipo y por USB (`provisionar.sh` ya lo hace):
+
+```bash
+adb shell pm grant com.diagnostruct.os android.permission.WRITE_SECURE_SETTINGS
+adb shell settings put global adb_allowed_connection_time 0
+```
+
+El primero da al kiosco el permiso para encender la depuracion. **Despues de
+concederlo, esperar medio minuto antes de reiniciar**: Android lo escribe en
+disco con retraso, y un reinicio inmediato lo pierde (paso en la primera prueba).
+El segundo evita que Android olvide la llave del PC tras 7 dias sin conectarse.
+La llave del PC autorizada por USB sirve tambien por red; no hace falta `adb pair`.
+
+Para conectar desde el PC (Tailscale activo en ambos):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File <disco>\HERRAMIENTAS\conectar-tablet.ps1
+```
+
+El puerto cambia en cada encendido; el script lo busca y recuerda el ultimo.
+
+Limites:
+
+- **Solo en Wi-Fi.** Con datos moviles Android no abre la depuracion inalambrica.
+- **Cada red nueva se acepta una vez en pantalla.** Android pide confirmarla y
+  ese aviso no sale con el kiosco anclado. En una obra nueva: *Entrar en
+  mantenimiento*, conectar el Wi-Fi, marcar «Permitir siempre en esta red» y
+  volver al kiosco. Un router de doble banda puede contar como dos redes.
+- **Tras un reinicio, alguien debe desbloquear la tablet una vez** si tiene
+  bloqueo de pantalla con PIN o patron. Hasta el primer desbloqueo Android no
+  arranca ni Tailscale ni el kiosco. Sin bloqueo de pantalla el kiosco arranca
+  solo (el launcher desactiva el bloqueo, pero no puede quitar uno con PIN).
+
 ## Actualizaciones
 
 No hay que hacer nada. El equipo consulta `version.json` cada seis horas y,
