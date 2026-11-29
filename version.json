@@ -1,8 +1,9 @@
 {
-  "version": "3.0.38",
+  "version": "3.0.39",
   "fecha": "2026-11-29",
   "minima": "1.70.0",
   "notas": [
+    "MEJORADO - ESCLEROMETRIA: la tabla de carbonatacion llega ahora a IR 60 (hoja TEST HAMMER de la tabla del esclerometro). Donde la curva del martillo pasa de 60 MPa la tabla trae un guion: la app ya no pone 60 sino '> 60' y marca el ensayo 'Fuera de curva'; no entra en la estadistica y el informe lo dice. Un ensayo sobre cabeza o diagonal fuera de su curva ya no toma la resistencia de la horizontal.",
     "MEJORADO - CONEXIONES: en la placa de cortante con la malla de IDEA StatiCa, el filete de la placa se arma como en IDEA (20 elementos iguales con su area de reparto); su esfuerzo queda mucho mas cerca del de IDEA.",
     "NUEVO - TABLETS CON KIOSCO: Configuracion trae el bloque 'Kiosco de la tablet' con el boton 'Abrir panel del kiosco'. Abre el panel tecnico (pide el PIN) sin reiniciar la tablet; desde ahi, 'Entrar en mantenimiento' deja usar la tablet libremente (Ajustes, Play Store, otras aplicaciones). Solo aparece en tablets con el kiosco DIAGNOSTRUCT OS 1.1.0 o posterior.",
     "MEJORADO - TABLETS CON KIOSCO: al volver a abrir DIAGNOSTRUCT despues del mantenimiento, el kiosco se reactiva solo y la app queda anclada otra vez. No hay que pasar por el panel para volver al modo kiosco.",
@@ -384,6 +385,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.38.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.39.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
