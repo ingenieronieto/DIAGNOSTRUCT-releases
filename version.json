@@ -1,8 +1,9 @@
 {
-  "version": "3.0.41",
-  "fecha": "2026-11-29",
+  "version": "3.0.42",
+  "fecha": "2026-11-30",
   "minima": "1.70.0",
   "notas": [
+    "CORREGIDO - VULNERABILIDAD A.10 (COLUMNAS P-M-M): una barra con un diametro que no es el de la tabla (por ejemplo la #5 de SAP2000, 15,96 mm) usa el area de su diametro real y no la nominal; con las barras de la tabla no cambia nada. La revision coincide con SAP2000.",
     "MEJORADO - MODELADOR: los modelos grandes ocupan bastante menos memoria al analizar (en un modelo de prueba, la mitad en el pico): las formas modales y de pandeo guardan solo los desplazamientos y el calculo suelta sus matrices antes de armar los resultados. Pensado para las tablets; los resultados no cambian.",
     "MEJORADO - DISENO ESTRUCTURAL: el diseno de concreto usa los criterios de ETABS que piden mas acero: cortante con Vc = 2 raiz de f'c en psi y fyt hasta 413,7 MPa, y el limite de deformacion neta del acero (et) de la ACI 318-19. Las vigas y columnas quedan del lado seguro frente a ETABS.",
     "MEJORADO - MODELADOR: los valores de los diagramas tampoco se montan sobre las etiquetas de nudos, barras y losas, y en el visor 3D se acomodan sin encimarse.",
@@ -392,6 +393,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.41.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.42.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
