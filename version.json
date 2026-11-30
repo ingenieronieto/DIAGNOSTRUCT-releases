@@ -1,8 +1,14 @@
 {
-  "version": "3.0.39",
+  "version": "3.0.40",
   "fecha": "2026-11-29",
   "minima": "1.70.0",
   "notas": [
+    "MEJORADO - DISENO ESTRUCTURAL: el diseno de concreto usa los criterios de ETABS que piden mas acero: cortante con Vc = 2 raiz de f'c en psi y fyt hasta 413,7 MPa, y el limite de deformacion neta del acero (et) de la ACI 318-19. Las vigas y columnas quedan del lado seguro frente a ETABS.",
+    "MEJORADO - MODELADOR: los valores de los diagramas tampoco se montan sobre las etiquetas de nudos, barras y losas, y en el visor 3D se acomodan sin encimarse.",
+    "NUEVO - PUSHOVER: paso a paso. Se recorre la curva y en cada paso se ve la deformada y el rango de cada rotula. Las rotulas que fluyen despues del desplazamiento objetivo quedan sin rango y fuera de la aceptacion.",
+    "CORREGIDO - MODELADOR: en los modelos importados de SAP2000, la masa que sale de las cargas de barra se reparte como las reacciones de la barra de Timoshenko; el periodo coincide con SAP2000.",
+    "NUEVO - APARIENCIA: Configuracion trae el selector de Apariencia (claro, oscuro o el del sistema), y el visor 3D se lee bien en modo oscuro.",
+    "CORREGIDO - MODELADO 3D (PATOLOGIA): los modelos importados de ETABS resuelven con sus propias secciones y materiales. Si la combinacion no tiene cargas, el analisis lo avisa en vez de dar ceros.",
     "MEJORADO - ESCLEROMETRIA: la tabla de carbonatacion llega ahora a IR 60 (hoja TEST HAMMER de la tabla del esclerometro). Donde la curva del martillo pasa de 60 MPa la tabla trae un guion: la app ya no pone 60 sino '> 60' y marca el ensayo 'Fuera de curva'; no entra en la estadistica y el informe lo dice. Un ensayo sobre cabeza o diagonal fuera de su curva ya no toma la resistencia de la horizontal.",
     "MEJORADO - CONEXIONES: en la placa de cortante con la malla de IDEA StatiCa, el filete de la placa se arma como en IDEA (20 elementos iguales con su area de reparto); su esfuerzo queda mucho mas cerca del de IDEA.",
     "NUEVO - TABLETS CON KIOSCO: Configuracion trae el bloque 'Kiosco de la tablet' con el boton 'Abrir panel del kiosco'. Abre el panel tecnico (pide el PIN) sin reiniciar la tablet; desde ahi, 'Entrar en mantenimiento' deja usar la tablet libremente (Ajustes, Play Store, otras aplicaciones). Solo aparece en tablets con el kiosco DIAGNOSTRUCT OS 1.1.0 o posterior.",
@@ -385,6 +391,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.39.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.40.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
