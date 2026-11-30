@@ -1,7 +1,7 @@
 {
-  "version": "3.0.39",
-  "fecha": "2026-11-29",
-  "url": "https://github.com/ingenieronieto/DIAGNOSTRUCT-releases/releases/download/escritorio-v3.0.39/DIAGNOSTRUCT-Escritorio-3.0.39.exe",
-  "sha256": "7008ff565a046382af5ad10f8bece786da59da07b24c4f68661a921c5b4f9aeb",
-  "notas": ["DIAGNOSTRUCT Escritorio 3.0.39"]
+  "version": "3.0.40",
+  "fecha": "2026-11-30",
+  "url": "https://github.com/ingenieronieto/DIAGNOSTRUCT-releases/releases/download/escritorio-v3.0.40/DIAGNOSTRUCT-Escritorio-3.0.40.exe",
+  "sha256": "c9a32b5a8a193db5b4d4b0b45af4f62867dc80047837f1db382e54f47a99bd7c",
+  "notas": ["DIAGNOSTRUCT Escritorio 3.0.40"]
 }
