@@ -1,8 +1,9 @@
 {
-  "version": "3.0.40",
+  "version": "3.0.41",
   "fecha": "2026-11-29",
   "minima": "1.70.0",
   "notas": [
+    "MEJORADO - MODELADOR: los modelos grandes ocupan bastante menos memoria al analizar (en un modelo de prueba, la mitad en el pico): las formas modales y de pandeo guardan solo los desplazamientos y el calculo suelta sus matrices antes de armar los resultados. Pensado para las tablets; los resultados no cambian.",
     "MEJORADO - DISENO ESTRUCTURAL: el diseno de concreto usa los criterios de ETABS que piden mas acero: cortante con Vc = 2 raiz de f'c en psi y fyt hasta 413,7 MPa, y el limite de deformacion neta del acero (et) de la ACI 318-19. Las vigas y columnas quedan del lado seguro frente a ETABS.",
     "MEJORADO - MODELADOR: los valores de los diagramas tampoco se montan sobre las etiquetas de nudos, barras y losas, y en el visor 3D se acomodan sin encimarse.",
     "NUEVO - PUSHOVER: paso a paso. Se recorre la curva y en cada paso se ve la deformada y el rango de cada rotula. Las rotulas que fluyen despues del desplazamiento objetivo quedan sin rango y fuera de la aceptacion.",
@@ -391,6 +392,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.40.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.41.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
