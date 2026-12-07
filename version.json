@@ -1,8 +1,14 @@
 {
-  "version": "3.0.42",
-  "fecha": "2026-11-30",
+  "version": "3.0.43",
+  "fecha": "2026-12-06",
   "minima": "1.70.0",
   "notas": [
+    "MEJORADO - DETALLADO DE REFUERZO: ningun traslapo queda en zona confinada. En vigas va en las zonas de siempre o en cualquier tramo fuera de 2h desde la cara de los apoyos; en columnas, entre las zonas lo y en la mitad central de la altura. Si no cabe, el empalme va con conector mecanico tipo 2 (NSR-10 C.21.1.6.2) y la app lo dice, en vez de dejar el traslapo con el aviso de revisarlo.",
+    "NUEVO - DETALLADO: los estribos quedan a 0,25 m como maximo en vigas y columnas. Antes de generar el despiece la app pregunta si se redistribuyen a 0,25 m o se deja la separacion de la norma; la respuesta queda guardada en el modelo.",
+    "MEJORADO - MEMORIA DE DISENO: detalla con los mismos parametros del Detallado del modelo (cuantia minima de columnas, estribos y demas), asi la memoria y la pestana de Nudos dan lo mismo.",
+    "MEJORADO - ANEXO DE ENTRADA Y SALIDA: la validacion queda corta y general: comparaciones contra SAP2000, ETABS, Tekla e IDEA StatiCa con su diferencia y por que no es cero, sin nombres de clientes ni de proyectos.",
+    "CORREGIDO - ANEXO: el Excel completo de un modelo grande ya no falla con 'Invalid array length'; sale comprimido y pesa bastante menos.",
+    "NUEVO - MARCA: logo nuevo de la app (compas con pi, en la linea de SISMIKA) en la web, el escritorio y la tablet.",
     "CORREGIDO - VULNERABILIDAD A.10 (COLUMNAS P-M-M): una barra con un diametro que no es el de la tabla (por ejemplo la #5 de SAP2000, 15,96 mm) usa el area de su diametro real y no la nominal; con las barras de la tabla no cambia nada. La revision coincide con SAP2000.",
     "MEJORADO - MODELADOR: los modelos grandes ocupan bastante menos memoria al analizar (en un modelo de prueba, la mitad en el pico): las formas modales y de pandeo guardan solo los desplazamientos y el calculo suelta sus matrices antes de armar los resultados. Pensado para las tablets; los resultados no cambian.",
     "MEJORADO - DISENO ESTRUCTURAL: el diseno de concreto usa los criterios de ETABS que piden mas acero: cortante con Vc = 2 raiz de f'c en psi y fyt hasta 413,7 MPa, y el limite de deformacion neta del acero (et) de la ACI 318-19. Las vigas y columnas quedan del lado seguro frente a ETABS.",
@@ -393,6 +399,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.42.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.43.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
