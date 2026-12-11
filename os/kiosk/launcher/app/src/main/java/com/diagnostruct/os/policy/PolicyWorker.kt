@@ -37,9 +37,13 @@ class PolicyWorker(
         // En mantenimiento el tecnico esta trabajando sobre el equipo: instalar
         // una aplicacion dispara PACKAGE_ADDED, y reaplicar aqui volvia a
         // bloquearlo todo y a ocultar lo recien instalado a mitad de la tarea.
-        // La politica se repone al pulsar "Volver al kiosco".
+        // La politica se repone al pulsar "Volver al kiosco". En su lugar se
+        // vuelven a mostrar todas las aplicaciones: asi cualquier disparo
+        // (arranque, PACKAGE_ADDED, "Reaplicar") deja todo a la vista en
+        // mantenimiento, aunque una pasada anterior las hubiera ocultado.
         if (!KioskConfig.kioskEnabled(applicationContext)) {
-            Log.i(TAG, "Kiosco en mantenimiento: no se reaplica la politica")
+            Log.i(TAG, "Kiosco en mantenimiento: se muestran todas las aplicaciones")
+            runCatching { policy.showAllApps() }
             return@withContext Result.success()
         }
 
@@ -72,5 +76,20 @@ object PolicyScheduler {
             ExistingWorkPolicy.REPLACE,
             request,
         )
+    }
+
+    /**
+     * Al entrar en mantenimiento: cancela la pasada que pudiera estar en
+     * curso (la del arranque o la de "Volver al kiosco") y encola otra, que
+     * en mantenimiento solo muestra las aplicaciones. Sin esto, una pasada
+     * que ya habia empezado terminaba de ocultarlas despues del boton.
+     */
+    fun showAllForMaintenance(context: Context) {
+        val wm = WorkManager.getInstance(context.applicationContext)
+        wm.cancelUniqueWork(WORK_NAME)
+        val request = OneTimeWorkRequestBuilder<PolicyWorker>()
+            .setInitialDelay(3, java.util.concurrent.TimeUnit.SECONDS)
+            .build()
+        wm.enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.REPLACE, request)
     }
 }

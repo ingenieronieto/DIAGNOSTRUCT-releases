@@ -212,9 +212,16 @@ class KioskPolicy(context: Context) {
             return
         }
         EssentialPackages.hideableLaunchers(context).forEach { pkg ->
+            // Si a mitad de la pasada se entro en mantenimiento, se para y se
+            // deshace: el tecnico tiene que ver todo lo instalado.
+            if (!KioskConfig.kioskEnabled(context)) {
+                showAllApps()
+                return
+            }
             runCatching { dpm.setApplicationHidden(admin, pkg, true) }
                 .onFailure { Log.w(TAG, "No se pudo ocultar $pkg", it) }
         }
+        if (!KioskConfig.kioskEnabled(context)) showAllApps()
     }
 
     /** Devuelve la visibilidad a las aplicaciones ocultadas por el kiosco. */
@@ -229,9 +236,15 @@ class KioskPolicy(context: Context) {
             @Suppress("DEPRECATION")
             pm.getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES)
         }
-        installed.forEach { info ->
-            if (info.packageName == context.packageName) return@forEach
-            runCatching { dpm.setApplicationHidden(admin, info.packageName, false) }
+        val packages = installed.map { it.packageName }.toMutableSet()
+        // Las tiendas y lo que el kiosco oculta por nombre se nombran aparte por
+        // si la lista del sistema no devolviera un paquete oculto.
+        packages += EssentialPackages.knownHideable
+        packages.forEach { pkg ->
+            if (pkg == context.packageName) return@forEach
+            runCatching {
+                if (dpm.isApplicationHidden(admin, pkg)) dpm.setApplicationHidden(admin, pkg, false)
+            }.onFailure { Log.w(TAG, "No se pudo mostrar $pkg", it) }
         }
     }
 

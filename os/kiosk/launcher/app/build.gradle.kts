@@ -30,8 +30,8 @@ android {
         applicationId = "com.diagnostruct.os"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.3.1"
+        versionCode = 6
+        versionName = "1.3.2"
 
         // Paquete de la aplicacion unica autorizada en el kiosco.
         buildConfigField("String", "APP_PACKAGE", "\"com.ingnieto.diagnostruct\"")

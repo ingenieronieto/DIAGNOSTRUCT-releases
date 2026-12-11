@@ -132,6 +132,9 @@ class TechnicianActivity : AppCompatActivity() {
         if (enabled) {
             KioskConfig.setKioskEnabled(this, false)
             policy.suspendKiosk()
+            // Repaso de seguridad: una pasada de ocultado ya en curso podia
+            // terminar despues del boton y volver a esconder las apps.
+            runCatching { PolicyScheduler.showAllForMaintenance(this) }
             runCatching { stopLockTask() }
             toast(getString(R.string.tecnico_mantenimiento_activo))
             // Directo al escritorio de fabrica: quedarse en el panel obligaba

@@ -53,6 +53,16 @@ object EssentialPackages {
     )
 
     /**
+     * Paquetes que se nombran al mostrar todo en mantenimiento, ademas de la
+     * lista del sistema: las tiendas y las apps de video habituales.
+     */
+    val knownHideable: Set<String> = STORES + setOf(
+        "com.google.android.youtube",
+        "com.netflix.mediaclient",
+        "com.amazon.avod.thirdpartyclient",
+    )
+
+    /**
      * Conjunto completo de paquetes que el kiosco protege: la propia
      * aplicacion, este launcher, el WebView, la camara, el selector de
      * archivos, los teclados y la infraestructura del sistema.
