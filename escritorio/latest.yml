@@ -1,8 +1,8 @@
-version: 3.0.45
+version: 3.0.46
 files:
-  - url: https://github.com/ingenieronieto/DIAGNOSTRUCT-releases/releases/download/escritorio-v3.0.45/DIAGNOSTRUCT-Escritorio-3.0.45.exe
-    sha512: toaXzGcgPglPh0BVVO0v+p+H6MLR00GVTy7nVkFQAk1Kw1CvgDN0SjzpMtxUlqrZGrmQ4t58nGf/yQe6LSSMow==
-    size: 153492887
-path: https://github.com/ingenieronieto/DIAGNOSTRUCT-releases/releases/download/escritorio-v3.0.45/DIAGNOSTRUCT-Escritorio-3.0.45.exe
-sha512: toaXzGcgPglPh0BVVO0v+p+H6MLR00GVTy7nVkFQAk1Kw1CvgDN0SjzpMtxUlqrZGrmQ4t58nGf/yQe6LSSMow==
-releaseDate: '2026-12-10T00:45:02.383Z'
+  - url: https://github.com/ingenieronieto/DIAGNOSTRUCT-releases/releases/download/escritorio-v3.0.46/DIAGNOSTRUCT-Escritorio-3.0.46.exe
+    sha512: zOvn5lIBlMG9FAM+aDLrOqxpDAY+LdpzqAjzXsU0BaCrT9TnkizTMovvSWDFu+4uQAxzFWM21H8Q1WKoN3fh/g==
+    size: 153492718
+path: https://github.com/ingenieronieto/DIAGNOSTRUCT-releases/releases/download/escritorio-v3.0.46/DIAGNOSTRUCT-Escritorio-3.0.46.exe
+sha512: zOvn5lIBlMG9FAM+aDLrOqxpDAY+LdpzqAjzXsU0BaCrT9TnkizTMovvSWDFu+4uQAxzFWM21H8Q1WKoN3fh/g==
+releaseDate: '2026-12-12T00:30:56.568Z'
