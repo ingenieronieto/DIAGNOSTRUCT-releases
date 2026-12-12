@@ -1,8 +1,9 @@
 {
-  "version": "3.0.47",
-  "fecha": "2026-12-11",
+  "version": "3.0.48",
+  "fecha": "2026-12-12",
   "minima": "1.70.0",
   "notas": [
+    "CORREGIDO - NUCLEOS: el tamano maximo del agregado ya no se rellena con 40 mm; lo mide el tecnico. En el informe cada nucleo cuenta una vez (las submuestras no son otra extraccion) y, al ensayar un nucleo con una sola muestra, el laboratorio se carga sobre el mismo nucleo de campo sin crear uno «-1».",
     "CORREGIDO - ESCLEROMETRIA: en ensayos que no son horizontales, cuando el indice de rebote queda al borde de la tabla de la posicion o la referencia horizontal no tiene valor, la resistencia se extrapola con la pendiente de las dos ultimas filas (hasta 60 MPa); antes el ensayo quedaba sin valor.",
     "NUEVO - INFORME DE PATOLOGIA: campo «Concepto tecnico» para escribir el concepto bajo la calificacion A.10; antes el Word imprimia «Por diligenciar».",
     "CORREGIDO - INFORME DE PATOLOGIA: la capacidad de disipacion que se ve en pantalla (DES, DMO o DMI) es la que sale en el Word; antes podia salir la que estaba guardada.",
@@ -404,6 +405,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.47.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.48.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
