@@ -1,8 +1,10 @@
 {
-  "version": "3.0.45",
-  "fecha": "2026-12-09",
+  "version": "3.0.46",
+  "fecha": "2026-12-11",
   "minima": "1.70.0",
   "notas": [
+    "NUEVO - INFORME DE PATOLOGIA: campo «Concepto tecnico» para escribir el concepto bajo la calificacion A.10; antes el Word imprimia «Por diligenciar».",
+    "CORREGIDO - INFORME DE PATOLOGIA: la capacidad de disipacion que se ve en pantalla (DES, DMO o DMI) es la que sale en el Word; antes podia salir la que estaba guardada.",
     "MEJORADO - ULTRASONIDO EN CONCRETO (VPU): un ensayo hecho por un laboratorio externo se puede guardar sin la foto del ensayo si se escribe el motivo (por ejemplo, el laboratorio no la tomo y el nucleo ya se fallo). La hoja del ensayo imprime el motivo y el verificador de faltantes no lo cuenta como foto pendiente.",
     "MEJORADO - ULTRASONIDO EN CONCRETO (VPU): la caracterizacion acepta 6 lecturas por elemento (antes 5), en el formulario y en la hoja del ensayo. Los ensayos ya guardados con 5 se ven igual.",
     "MEJORADO - DETALLADO DE REFUERZO: ningun traslapo queda en zona confinada. En vigas va en las zonas de siempre o en cualquier tramo fuera de 2h desde la cara de los apoyos; en columnas, entre las zonas lo y en la mitad central de la altura. Si no cabe, el empalme va con conector mecanico tipo 2 (NSR-10 C.21.1.6.2) y la app lo dice, en vez de dejar el traslapo con el aviso de revisarlo.",
@@ -401,6 +403,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.45.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.46.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
