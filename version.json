@@ -1,8 +1,13 @@
 {
-  "version": "3.0.50",
-  "fecha": "2026-12-12",
+  "version": "3.0.51",
+  "fecha": "2026-12-26",
   "minima": "1.70.0",
   "notas": [
+    "CORREGIDO - INFORME, CAUSA DEL DETERIORO: el recubrimiento corto y la carbonatacion solo se dan como causa de la corrosion y de lo que viene de ella, en el mismo tipo de elemento y la misma edificacion. Lo que queda sin explicar sale con [COMPLETAR] y el nombre de esas lesiones. La corrosion del refuerzo y la de elementos metalicos (rejas, cubiertas, perfiles) van aparte: la primera pide reparacion del concreto con refuerzo corroido y la segunda tratamiento anticorrosivo y pintura (ISO 12944). En la duda, lo oxidado se toma como refuerzo.",
+    "CORREGIDO - RECUBRIMIENTO (C.7.7.1): un solo minimo para formulario, hoja, escaner y Word, con la exposicion de la ficha. Zapatas, dados, pilotes y vigas de fundacion piden 75 mm se escriban como se escriban; el muro o pedestal de cimentacion, el muro de sotano, perimetral, enterrado o contra el terreno, y la columna o viga de un muro de contencion, 40 mm, o 50 mm con barra N.6 o mayor (se cambia con No expuesto). El borde de losa se compara con la losa.",
+    "CORREGIDO - CARBONATACION Y CORRELACION: el frente se proyecta con la raiz del tiempo y se compara con el recubrimiento del mismo tipo de elemento; el que no alcanza el acero se llama Carbonatacion en curso. La correlacion ya no dice que el frente y el potencial coinciden si se midieron en elementos distintos, y el plan pide el potencial donde el frente alcanza el acero o hay desprendimientos por corrosion. El auditor avisa si una diagnosis guardada senala otra causa.",
+    "CORREGIDO - CRITERIO DE ENSAYOS: el f'c es el de la ficha de cada estructura y, sin f'c conocido, no hay veredicto. Los nucleos se evaluan por zona con tres nucleos (C.5.6.5.4) y las submuestras cuentan como uno; la esclerometria queda como indicativa. La fisura por ultrasonido usa h = (X/2) raiz((ta/tc)^2 - 1). Sin clasificacion escogida, el diagnostico imprime POR DEFINIR.",
+    "CORREGIDO - LESIONES SIN SENAL: las que quedaron atascadas suben solas, un reintento no las duplica, en lo que se toco en la tablet manda la tablet y lo que se vacia en obra despues del primer envio ya no vuelve. En la cartilla, la foto quitada con la papelera no regresa.",
     "MEJORA - DETALLADO: una columna con barras en paquete cuyos traslapos escalonados no caben fuera de las zonas confinadas ahora pide el conector mecanico tipo 2 (C.21.1.6.2): aviso PIDE CONECTOR y, en la pestana Columnas, un boton para usarlo. No se impone; mientras no se escoja, el traslapo queda centrado como antes.",
     "MEJORA - DETALLADO: cuando un traslapo no cabe al alcance normal de la barra, la barra se corta antes para que el empalme quede entero en una zona libre, aunque salgan mas traslapos. El conector mecanico tipo 2 (C.21.1.6.2) es ahora una opcion de Parametros, apagada por omision; sin ella, el traslapo que no cabe queda centrado con aviso para que el ingeniero decida.",
     "CORREGIDO - NUCLEOS: el tamano maximo del agregado ya no se rellena con 40 mm; lo mide el tecnico. En el informe cada nucleo cuenta una vez (las submuestras no son otra extraccion) y, al ensayar un nucleo con una sola muestra, el laboratorio se carga sobre el mismo nucleo de campo sin crear uno «-1».",
@@ -407,6 +412,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.50.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.51.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
