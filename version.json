@@ -1,8 +1,10 @@
 {
-  "version": "3.0.51",
+  "version": "3.0.52",
   "fecha": "2026-12-26",
   "minima": "1.70.0",
   "notas": [
+    "CORREGIDO - PLAN DE INTERVENCION: muro estructural, muro de contencion y vigueta cuentan como estructura. Con grado 4 y dano de demolicion se demuele y se reconstruye; inestable, se apuntala. El muro con fisura escalonada por asentamiento no pasa a demolicion: primero la cimentacion.",
+    "CORREGIDO - DESPRENDIMIENTO POR CORROSION: el plan repara el refuerzo, sale a corto plazo y entra en la causa del deterioro. En una pieza metalica, tratamiento anticorrosivo.",
     "CORREGIDO - INFORME, CAUSA DEL DETERIORO: el recubrimiento corto y la carbonatacion solo se dan como causa de la corrosion y de lo que viene de ella, en el mismo tipo de elemento y la misma edificacion. Lo que queda sin explicar sale con [COMPLETAR] y el nombre de esas lesiones. La corrosion del refuerzo y la de elementos metalicos (rejas, cubiertas, perfiles) van aparte: la primera pide reparacion del concreto con refuerzo corroido y la segunda tratamiento anticorrosivo y pintura (ISO 12944). En la duda, lo oxidado se toma como refuerzo.",
     "CORREGIDO - RECUBRIMIENTO (C.7.7.1): un solo minimo para formulario, hoja, escaner y Word, con la exposicion de la ficha. Zapatas, dados, pilotes y vigas de fundacion piden 75 mm se escriban como se escriban; el muro o pedestal de cimentacion, el muro de sotano, perimetral, enterrado o contra el terreno, y la columna o viga de un muro de contencion, 40 mm, o 50 mm con barra N.6 o mayor (se cambia con No expuesto). El borde de losa se compara con la losa.",
     "CORREGIDO - CARBONATACION Y CORRELACION: el frente se proyecta con la raiz del tiempo y se compara con el recubrimiento del mismo tipo de elemento; el que no alcanza el acero se llama Carbonatacion en curso. La correlacion ya no dice que el frente y el potencial coinciden si se midieron en elementos distintos, y el plan pide el potencial donde el frente alcanza el acero o hay desprendimientos por corrosion. El auditor avisa si una diagnosis guardada senala otra causa.",
@@ -412,6 +414,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.51.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.52.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
