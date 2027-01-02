@@ -9,6 +9,7 @@ descargar apuntando al commit en el que se publicó.
 
 | Versión | Publicada | Commit | Tamaño | SHA-256 del APK |
 |---|---|---|---|---|
+| 3.0.54 | 2027-01-02 | `2c56e4420766cc1b913204ead985b4a27be69e61` | 22.2 MB | `6484b3dcfc93cc15b9125775d7a96881afdcaa59f39ccc7aa17101b93314b063` |
 | 3.0.53 | 2026-12-26 | `56380924e517225742d7d72537ac1abca2713fd6` | 22.2 MB | `aea10925dc3a760d52b085d3fb69a09762faf73b9cd782683ba5f0da0545097b` |
 | 3.0.52 | 2026-12-26 | `4976a52bba5098f266af679b85ce4520da1e50a6` | 22.2 MB | `cfb717dbaf2de7616de3d4a9874f8aa1deb2823f6621f9b88c7dc835c1e6d824` |
 | 3.0.51 | 2026-12-26 | `1508f880dfc669ddb47f7cfa3916ee459a078430` | 22.2 MB | `232a7624cb58247be20c8f3cb5f9de29df59152b19c01b45f95abb11d7040a2f` |
