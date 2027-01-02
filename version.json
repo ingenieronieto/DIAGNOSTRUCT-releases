@@ -1,8 +1,12 @@
 {
-  "version": "3.0.53",
-  "fecha": "2026-12-26",
+  "version": "3.0.54",
+  "fecha": "2027-01-02",
   "minima": "1.70.0",
   "notas": [
+    "NUEVO - CINTA DE BOTONES: la pantalla de ensayos trae una cinta como la de Word y Excel. Pestanas Inicio, Ensayos, Analisis, Informes, Estructural y Herramientas, con los botones en grupos y su nombre; la pestana del ensayo abierto va en azul, al final, con Nuevo ensayo, Registros, Analisis, Reporte, Consolidado fotografico, Localizacion, Reparaciones y Cambiar de ensayo.",
+    "NUEVO - CINTA: el Modelador, los indices A.10, la evaluacion A.10, el diseno de elementos, el detallado y el informe de patologia se abren encima de la pantalla del ensayo, y al cerrarlos se vuelve al mismo punto. Los demas modulos que se abren desde la cinta vuelven al ensayo con VOLVER.",
+    "NUEVO - CINTA EN TABLET Y CELULAR: botones mas bajos en tablet; en celular los botones van en una fila que se desliza con el dedo, sin nombres de grupo. Plegar deja solo las pestanas y se recuerda en el equipo. La cinta queda pegada bajo la barra de arriba al bajar.",
+    "CAMBIO - BARRA DE ARRIBA: en la pantalla de ensayos queda en una fila (volver, proyecto, empresa y usuario). El selector MODO y los botones pasaron a la cinta; con 20 tipos de ensayo llenaban el ancho y apretaban los botones en una columna.",
     "CORREGIDO - PLAN DE INTERVENCION: el nivel guardado en la ficha como DEMOLICION/REPOSICION se lee como demolicion. Antes el plan no lo reconocia y un elemento estructural de grado 4 podia salir con inyeccion o reparacion. La prioridad no cambia.",
     "CORREGIDO - PLAN DE INTERVENCION: muro estructural, muro de contencion y vigueta cuentan como estructura. Con grado 4 y dano de demolicion se demuele y se reconstruye; inestable, se apuntala. El muro con fisura escalonada por asentamiento no pasa a demolicion: primero la cimentacion.",
     "CORREGIDO - DESPRENDIMIENTO POR CORROSION: el plan repara el refuerzo, sale a corto plazo y entra en la causa del deterioro. En una pieza metalica, tratamiento anticorrosivo.",
@@ -415,6 +419,6 @@
     "NUEVO - EVOLUCION ENTRE INSPECCIONES: las lesiones guardan su inspeccion (columna inspeccion_id, requiere el SQL) y el informe compara las dos inspecciones mas recientes: nuevas, crecieron, estables, mejoraron, ya no aparecen."
   ],
   "apkUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/DIAGNOSTRUCT-SDK.apk",
-  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.53.apk",
+  "apkNombre": "DIAGNOSTRUCT-SDK V.3.0.54.apk",
   "historialUrl": "https://raw.githubusercontent.com/ingenieronieto/DIAGNOSTRUCT-releases/main/historial.json"
 }
